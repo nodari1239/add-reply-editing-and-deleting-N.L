@@ -15,9 +15,6 @@ const commentSchema = new mongoose.Schema({
         type: Date,
         default: Date.now
     },
-    editedAt: {
-        type: Date
-    },
     replies: [{
         content: {
             type: String,
@@ -31,30 +28,9 @@ const commentSchema = new mongoose.Schema({
         date: {
             type: Date,
             default: Date.now
-        },
-        likes: [{
-            author: {
-                type: mongoose.Schema.Types.ObjectId,
-                ref: 'User',
-                required: true
-            }
-        }],
-        dislikes: [{
-            author: {
-                type: mongoose.Schema.Types.ObjectId,
-                ref: 'User',
-                required: true
-            }
-        }]
-    }],
-    likes: [{
-        author: {
-            type: mongoose.Schema.Types.ObjectId,
-            ref: 'User',
-            required: true
         }
     }],
-    dislikes: [{
+    likes: [{
         author: {
             type: mongoose.Schema.Types.ObjectId,
             ref: 'User',
@@ -82,9 +58,6 @@ const blogSchema = new mongoose.Schema({
         trim: true,
         maxlength: 2000
     },
-    thumbnail: {
-        type: String
-    },
     author: {
         type: mongoose.Schema.Types.ObjectId,
         ref: 'User',
@@ -94,20 +67,6 @@ const blogSchema = new mongoose.Schema({
         type: Date,
         default: Date.now
     },
-    likes: [{
-        author: {
-            type: mongoose.Schema.Types.ObjectId,
-            ref: 'User',
-            required: true
-        }
-    }],
-    dislikes: [{
-        author: {
-            type: mongoose.Schema.Types.ObjectId,
-            ref: 'User',
-            required: true
-        }
-    }],
     comments: [commentSchema]
 }, {
     timestamps: true
