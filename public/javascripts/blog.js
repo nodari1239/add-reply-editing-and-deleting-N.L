@@ -67,12 +67,76 @@ deleteForms.forEach((form) => {
     });
 });
 
-const deleteBlogForms = document.querySelectorAll('.delete-blog-form');
 
-deleteBlogForms.forEach((form) => {
-    form.addEventListener('submit', (event) => {
-        if (!confirm('Delete this post? This cannot be undone.')) {
-            event.preventDefault();
+
+document.addEventListener('DOMContentLoaded', () => {
+
+    // Helper function to handle opening/closing edit states
+    const setEditing = (id, editing) => {
+        const form = document.getElementById(`edit-form-${id}`);
+        const content = document.getElementById(`content-${id}`);
+        if (!form) return;
+
+        form.classList.toggle('open', editing);
+        if (content) content.classList.toggle('editing', editing);
+
+        if (editing) {
+            const textarea = form.querySelector('textarea');
+            textarea.focus();
+            textarea.setSelectionRange(textarea.value.length, textarea.value.length);
+        }
+    };
+
+    
+    document.body.addEventListener('click', (event) => {
+        const target = event.target;
+
+        
+        if (target.classList.contains('comment-reply')) {
+            const id = target.dataset.commentId;
+            const form = document.getElementById(`reply-form-${id}`);
+            if (form) {
+                form.classList.toggle('open');
+                if (form.classList.contains('open')) {
+                    form.querySelector('textarea').focus();
+                }
+            }
+        }
+
+        
+        if (target.classList.contains('reply-cancel')) {
+            const id = target.dataset.commentId;
+            const form = document.getElementById(`reply-form-${id}`);
+            if (form) {
+                form.classList.remove('open');
+                form.reset();
+            }
+        }
+
+       
+        if (target.classList.contains('comment-edit')) {
+            const id = target.dataset.commentId;
+            const form = document.getElementById(`edit-form-${id}`);
+            if (form) {
+                setEditing(id, !form.classList.contains('open'));
+            }
+        }
+
+        
+        if (target.classList.contains('edit-cancel')) {
+            const id = target.dataset.commentId;
+            const form = document.getElementById(`edit-form-${id}`);
+            if (form) form.reset();
+            setEditing(id, false);
+        }
+    });
+
+   
+    document.body.addEventListener('submit', (event) => {
+        if (event.target.classList.contains('delete-form')) {
+            if (!confirm('Delete this item? This cannot be undone.')) {
+                event.preventDefault();
+            }
         }
     });
 });
